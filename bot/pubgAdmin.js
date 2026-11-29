@@ -120,12 +120,6 @@ export function initPubgAdminBot() {
 
   bot.on("callback_query", async (query) => {
     const match = query.data?.match(/^pubg:(complete|cancel):([a-f\d]{24})$/i);
-    console.info("PUBG admin bot: tugma bosildi", {
-      admin_id: query.from.id,
-      chat_id: query.message?.chat.id,
-      message_id: query.message?.message_id,
-      supported: Boolean(match),
-    });
     if (!match) {
       console.warn("PUBG admin bot: callback formati qo‘llab-quvvatlanmaydi");
       await answerCallback(query.id, {
@@ -173,11 +167,6 @@ export function initPubgAdminBot() {
 
       if (!order) {
         const existingOrder = await PUBG.findById(orderId).lean();
-        console.info("PUBG admin bot: order yangilanmadi", {
-          order_id: orderId,
-          admin_status: existingOrder?.admin_status,
-          found: Boolean(existingOrder),
-        });
         const decidedBy = existingOrder?.admin_id
           ? ` Admin ID: ${existingOrder.admin_id}`
           : "";
@@ -192,11 +181,6 @@ export function initPubgAdminBot() {
         return;
       }
 
-      console.info("PUBG admin bot: qaror saqlandi", {
-        order_id: orderId,
-        admin_id: adminId,
-        admin_status: order.admin_status,
-      });
       await answerCallback(query.id, {
         text: action.label,
         show_alert: false,

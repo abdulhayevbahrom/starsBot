@@ -152,8 +152,6 @@ for (const [action, status, label] of [
     assert.equal(app.edits[0][1].chat_id, -100123);
     assert.equal(app.edits[0][1].message_id, 42);
     assert.equal(app.edits[0][1].reply_markup.inline_keyboard.length, 0);
-    assert.ok(app.logs.some(({ args }) => args[0].includes("tugma bosildi")));
-    assert.ok(app.logs.some(({ args }) => args[0].includes("qaror saqlandi")));
   });
 }
 
