@@ -11,7 +11,7 @@
     "dev": "vercel dev",
     "build": "echo 'No build required'",
     "start": "nodemon index.js",
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --experimental-vm-modules --test",
     "deploy": "vercel --prod"
   },
   "keywords": [],
